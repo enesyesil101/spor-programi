@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spor programım</title>
+<meta name="theme-color" content="#ff5a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131519);--ink:light-dark(#16181d,#f1f1f1);--mute:light-dark(#5b5f68,#a9adb6);--card:light-dark(#f4f4f6,#1d2026);--line:light-dark(#dedfe3,#2c3038);--or:#ff5a1f;--orInk:#1a0d06;--bl:light-dark(#1f5cff,#7ea2ff);--gr:light-dark(#0f8a4f,#46c486)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+html{scroll-padding-top:70px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,8vw,64px);font-weight:800}
+h2{font-size:clamp(32px,6vw,46px);font-weight:800;margin-bottom:6px}
+h3{font-size:25px;font-weight:600}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+.hero{background:var(--or);color:var(--orInk);padding-top:env(safe-area-inset-top)}
+.hero .w{padding-top:26px;padding-bottom:24px}
+.hero p{font-size:18px;max-width:40em;margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:#fff;color:#16181d;border-radius:99px;padding:5px 13px;font-weight:600}
+.today{margin-top:18px;background:#16181d;color:#fff;border-radius:16px;padding:16px}
+.today .big{font-family:"Barlow Condensed",sans-serif;font-size:40px;font-weight:800;color:var(--or);line-height:1}
+.today a{display:inline-block;margin-top:10px;background:var(--or);color:#16181d;font-weight:600;text-decoration:none;padding:11px 18px;border-radius:99px}
+.cyc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:14px}
+.cyc div{border-radius:10px;padding:7px 2px;text-align:center;font-size:13px;line-height:1.25;background:#2a2d33;color:#ddd}
+.cyc b{display:block;font-size:15px;color:#fff}
+.cyc .on{background:var(--or);color:#16181d}.cyc .on b{color:#16181d}
+.cyc .off{background:#1f2125;color:#888}
+.fix{margin-top:12px;font-size:14px;color:#bbb}
+.fix button{font:600 14px Barlow,sans-serif;border:0;border-radius:99px;padding:10px 12px;margin:4px 4px 0 0;background:#2a2d33;color:#fff;min-height:44px;cursor:pointer}
+.fix button:focus-visible{outline:2px solid var(--or)}
+nav.scroll{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:99px;font-weight:600}
+nav a:focus-visible{outline:2px solid var(--bl)}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--mute);max-width:46em;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ex{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.pics.one{grid-template-columns:1fr}
+.pics figure{margin:0;background:#fff;position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:8px}
+.pics img{max-width:100%;max-height:100%;object-fit:contain}
+.pics figcaption{position:absolute;left:6px;top:6px;font-size:13px;font-weight:600;background:#16181d;color:#fff;border-radius:99px;padding:1px 9px}
+.pics figure+figure figcaption{background:var(--or);color:#16181d}
+.ex .t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ex .en{color:var(--mute);font-size:14px}
+.tool{font-size:15px;background:light-dark(#e7ecff,#232b45);border-radius:10px;padding:7px 10px}
+.tool b{color:var(--bl)}
+.sr{font-family:"Barlow Condensed",sans-serif;font-size:32px;font-weight:800;color:var(--or);line-height:1}
+.ex ul{margin:2px 0 0;padding-left:18px;font-size:15px}
+.ex li{margin:3px 0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-family:"Barlow Condensed";font-size:18px;margin-right:6px;vertical-align:2px}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.pill{font-weight:600;font-size:14px;border-radius:99px;padding:3px 12px;background:var(--card)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.box{background:var(--card);border-radius:16px;padding:18px}
+.box ul{margin:8px 0 0;padding-left:20px}
+.box li{margin:5px 0}
+.no b{color:#e0362c}
+.kb{font-family:"Barlow Condensed",sans-serif;font-size:50px;font-weight:800;line-height:1}
+.scale{position:relative;margin:56px 0 64px}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:13px;font-weight:600}
+.bar div{display:flex;align-items:center;justify-content:center;color:#16181d;white-space:nowrap;overflow:hidden}
+.mk{position:absolute;top:-44px;transform:translateX(-50%);text-align:center;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}
+.mk::after{content:"";display:block;width:3px;height:44px;background:var(--ink);margin:4px auto 0}
+.mk.lo{top:34px}.mk.lo::after{display:none}.mk.lo::before{content:"";display:block;width:3px;height:14px;background:var(--ink);margin:0 auto 4px}
+.cardio{background:var(--bl);color:#fff;border-radius:16px;padding:18px;margin-top:16px}
+.cardio .sr{color:#fff}
+footer{padding:28px 0 50px;color:var(--mute);font-size:14px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+ <h1>Spor programım</h1>
+ <p>3 gün spor, 1 gün dinlenme. Skolyoza (28°) uygun: omurgaya ağır yük yok, core ve sırt güçleniyor, iki taraf eşit çalışıyor.</p>
+ <div class="chips"><span>85 kg</span><span>1,74 m</span><span>Skolyoz 28°</span><span>Hedef 70–75 kg</span></div>
+ <div class="today" id="today"></div>
+</div></header>
+
+<nav class="scroll">
+ <a href="#isinma">Isınma</a><a href="#gun1">1. Gün</a><a href="#gun2">2. Gün</a><a href="#gun3">3. Gün</a><a href="#yapma">Yapma</a><a href="#kilo">İdeal kilo</a>
+</nav>
+
+<main>
+<section id="isinma"><div class="w">
+ <h2>Her gün önce: ısınma</h2>
+ <p class="lead">5 dakika yürüyüş bandında hafif yürü, sonra bu iki hareketi yap. Toplam 10 dakika.</p>
+ <div class="grid" id="g0"></div>
+</div></section>
+<section id="gun1"><div class="w"><div class="dayhead"><h2>1. Gün: Üst vücut</h2><span class="pill">Sırt · Göğüs · Omuz</span></div><p class="lead">Sırt hareketleri göğüsten fazla: skolyozda sırt kasları duruşu taşır. Setler arası 60–90 sn dinlen.</p><div class="grid" id="g1"></div><div class="cardio" id="c1"></div></div></section>
+<section id="gun2"><div class="w"><div class="dayhead"><h2>2. Gün: Bacak</h2><span class="pill">Bacak · Kalça · Baldır</span></div><p class="lead">Hepsi oturarak ya da sırt destekli: bacaklar çalışır, omurga yük taşımaz.</p><div class="grid" id="g2"></div><div class="cardio" id="c2"></div></div></section>
+<section id="gun3"><div class="w"><div class="dayhead"><h2>3. Gün: Core ve duruş</h2><span class="pill">Skolyoz günü · Uzun kardiyo</span></div><p class="lead">Omurganı saran kasları güçlendiren gün. Ağırlık hafif, kardiyo uzun: kilo en çok bu günle gider.</p><div class="grid" id="g3"></div><div class="cardio" id="c3"></div></div></section>
+
+<section id="yapma"><div class="w">
+ <h2>Bunları şimdilik yapma</h2>
+ <p class="lead">Bunlar omurgayı ağır ağırlıkla sıkıştırır ya da döndürür; eğrilik olan tarafa fazla yük biner.</p>
+ <div class="two">
+  <div class="box no"><ul>
+   <li><b>Sırtta halterle squat</b> ve <b>ağır deadlift</b></li>
+   <li><b>Ayakta halterle omuz press</b></li>
+   <li><b>Mekik</b> ve <b>Russian twist</b> (gövde döndürme)</li>
+  </ul></div>
+  <div class="box no"><ul>
+   <li><b>Koşu, ip atlama, zıplama</b> (kilo verene kadar)</li>
+   <li><b>Ağır shrug</b>, tek omuzda ağır çanta</li>
+   <li><b>Ağrı yapan her şey</b>: keskin ağrıda hemen bırak</li>
+  </ul></div>
+ </div>
+ <div class="box" style="margin-top:16px"><h3>Skolyoz için 4 kural</h3><ul>
+  <li>Fırsat bulursan bir <b>fizyoterapiste</b> (Schroth yöntemi bilen) bir kez görün: yan plankı hangi tarafa fazla yapacağını o söyler.</li>
+  <li>Aynaya bak: omuzlar ve kalça düz mü? Bir taraf kayıyorsa ağırlığı düşür.</li>
+  <li>Her tekrarda nefes ver, karnını hafif sık, sırtın düz.</li>
+  <li>İlk 2 hafta ağırlık artırma, hareketi öğren. Sonra tüm setler rahatsa en küçük adımla artır.</li>
+ </ul></div>
+</div></section>
+
+<section id="kilo"><div class="w">
+ <h2>İdeal kilon: 70–75 kg</h2>
+ <p class="lead">1,74 m boy için sağlıklı aralık <b>56–75 kg</b>. Spor yapan biri için gerçekçi hedef <b>70–75 kg</b>. Şu an vücut kitle indeksin <b>28</b> (fazla kilolu bölge). Kas yapacağın için tartı yavaş inebilir; bel ölçünü de takip et.</p>
+ <div class="scale" id="scale"></div>
+ <div class="two">
+  <div class="box"><div class="kb">−10/15 kg</div>Hedefe kalan. Haftada 0,5 kg vermek ideal.</div>
+  <div class="box"><div class="kb">~20 hafta</div>75 kg için. İlk durak 80 kg, yaklaşık 10 hafta.</div>
+  <div class="box"><div class="kb">130–150 g</div>Günlük protein: tavuk, yumurta, yoğurt, ton balığı, et, mercimek.</div>
+ </div>
+ <div class="box" style="margin-top:16px"><h3>Beslenme kısaca</h3><ul>
+  <li>Günde yaklaşık <b>2200–2400 kcal</b>. Basit kural: ekmek, pilav, makarna ve tatlıyı yarıya indir.</li>
+  <li>Şekerli içecek, meyve suyu, gece atıştırması yok.</li>
+  <li>Her öğünde bir avuç protein, yarım tabak sebze. Günde 2,5–3 litre su, 7–8 saat uyku.</li>
+ </ul></div>
+</div></section>
+</main>
+
+<footer><div class="w">Genel bir başlangıç rehberidir, doktor muayenesinin yerini tutmaz. Sırtında keskin ağrı ya da bacağında uyuşma olursa dur ve hekime danış.<br>Hareket çizimleri: <a href="https://github.com/everkinetic/data">Everkinetic</a> (Greg Priday), CC BY-SA 4.0 lisansıyla.</div></footer>
+
+<script>
+{
+const W=[
+ ["0027","Dört ayak karın çekme","Abdominal draw-in","Alet yok: mat","2 × 10 (5 sn tut)",["Eller omuz altında, dizler kalça altında, sırt düz.","Nefes ver, göbeğini omurgana doğru çek, 5 sn tut.","Sırtını kamburlaştırma, sadece karın çalışsın."]],
+ ["0109","Köprü","Glute bridge","Alet yok: mat","2 × 12",["Sırt üstü yat, dizler bükük, ayaklar yerde.","Topuklarına basıp kalçanı kaldır, üstte 2 sn sık.","Belini değil kalçanı kullan."]]
+];
+const D1=[
+ ["0096","Lat pulldown","Lat pulldown (V-bar)","<b>Lat pulldown makinesi</b>: oturaklı, yukarıdan kablo inen alet. Dizlerin pedin altında.","3 × 12",["Tutacağı göğsünün üstüne doğru çek.","Omuzlarını aşağı-geri indir, dirsekleri yere doğru çek.","Geriye fazla yatma, ensene çekme."]],
+ ["0066","Göğüs press makinesi","Chest press machine","<b>Chest press makinesi</b>: sırtı pedli, iki kollu, oturarak öne iten alet.","3 × 12",["Sırtın pede yaslı, kolları göğüs hizasında öne it.","Kollarını tam kilitleme, yavaş geri gel.","İki kol eşit itsin."]],
+ ["0025","Oturarak kablo çekiş","Seated cable row","<b>Seated row / kablo istasyonu</b>: alçak oturak, ayak basamağı, önden gelen kablo.","3 × 12",["Dizler hafif bükük, sırt dik.","Tutacağı göbeğine çek, kürek kemiklerini birbirine sık.","Gövdeyle sallanma."]],
+ ["0024","Tek kol dambıl çekiş","One-arm dumbbell row","<b>Düz sehpa + dambıl</b>","3 × 10 her kol",["Bir el ve bir diz sehpada, sırtın masa gibi düz.","Dambılı kalçana doğru çek, dirsek tavana.","Gövdeni döndürme. İki kola aynı sayıyı yap."]],
+ ["0080","Eğimli dambıl press","Incline dumbbell press","<b>Ayarlı sehpa</b> (30° eğim) <b>+ 2 dambıl</b>","3 × 10",["Sehpaya yaslan, dambıllar göğüs yanında.","Yukarı it, iki kol aynı hızda.","Hafif başla: her eline 6–8 kg."]],
+ ["0018","Yana açış","Lateral raise","<b>2 hafif dambıl</b> (her biri 3–5 kg)","2 × 12",["Kollar hafif bükük, omuz hizasına kadar kaldır.","Yavaş indir, gövdeyle sallanma."]]
+];
+const D2=[
+ ["0127","Leg press","Leg press machine","<b>Leg press makinesi</b>: yatık oturak, ayakların bastığı büyük plaka, yanlarda plaka ağırlıklar.","3 × 12",["Sırtın ve kalçan pede yapışık.","Dizlerini göğsüne doğru indir, topuklarınla it.","Üstte dizlerini tam kilitleme."]],
+ ["0136","Sehpaya oturup kalkma","Squat to bench (dumbbells)","<b>Düz sehpa + 2 dambıl</b> (ya da dambılsız başla)","3 × 10",["Sehpanın önünde dur, sandalyeye oturur gibi in.","Sehpaya hafifçe değ, topuklardan itip kalk.","Göğsün dik, dizler ayak ucu yönünde."]],
+ ["0119","Oturarak bacak bükme","Seated leg curl","<b>Seated leg curl makinesi</b>: oturaklı, bacağın üstünde ve topuk arkasında ped.","3 × 12",["Topuk arkasındaki pedi aşağı-geri it.","Yavaşça geri gel."]],
+ ["0142","Bacak açma","Leg extension","<b>Leg extension makinesi</b>: oturaklı, ayak bileği önünde ped.","3 × 12",["Bacaklarını düzleştirene kadar kaldır, 1 sn tut.","Yavaş indir; dizde ağrı olursa ağırlığı azalt."]],
+ ["0279","Oturarak baldır","Seated calf raise","<b>Seated calf raise makinesi</b> (yoksa sehpada dizine dambıl koy)","3 × 15",["Ayak ucuyla basamağa bas, topukları yukarı kaldır.","Altta topukları iyice aşağı salla."]],
+ ["0109","Köprü","Glute bridge","Alet yok: mat","2 × 15",["Isınmadaki hareketin aynısı, bu sefer üstte 3 sn tut."]]
+];
+const D3=[
+ ["0077","Plank (düz kol)","High plank","Alet yok: mat","3 × 20–30 sn",["Şınav çekecekmiş gibi kollar düz, eller omuz altında.","Baştan topuğa dümdüz, kalça düşmesin.","Zorsa dizlerini yere koy."],1],
+ ["0113","Yan plank","Side plank","Alet yok: mat","3 × 20 sn her taraf",["Dirsek omzunun tam altında, vücut düz çizgi.","Zorsa alttaki dizi yere koy.","Skolyoz için en önemli hareket: iki tarafı eşit yap (fizyoterapist aksini söylemezse)."]],
+ ["0287","Diz çekerek kalça kaldırma","Bent-knee hip raise","Alet yok: mat","2 × 10",["Sırt üstü, dizler bükük havada.","Dizleri göğsüne çek, kalçan yerden hafif kalksın.","Yavaş, sallanmadan."]],
+ ["0103","Sırt kaldırma","Back extension","<b>Hyperextension sehpası</b> (45° eğimli, ayak takozlu)","2 × 10, ağırlıksız",["Kollar göğüste, belden öne eğil.","Sadece vücudun düz çizgi olana kadar kalk, geriye fazla bükülme.","Yavaş yap, ağırlık ekleme."]],
+ ["0035","Kabloyla yana açış","Seated rear lateral cable raise","<b>Kablo istasyonu</b> (iki alt makara) <b>+ sehpa</b>. Yoksa face pull yap.","3 × 15",["Hafif ağırlık, kollar yana omuz hizasına.","Kürek kemiklerini sık: kambur duruşu düzeltir."]],
+ ["0027","Dört ayak karın çekme","Abdominal draw-in","Alet yok: mat","2 × 10 (5 sn tut)",["Isınmadaki hareket, bu sefer 10 sn tut."]]
+];
+const card=([id,ad,en,tool,sr,ip,one],i)=>`<article class="ex"><div class="pics ${one?'one':''}"><figure><img src="img/${id}-r.png" alt="${ad} başlangıç" loading="lazy"><figcaption>${one?'Pozisyon':'1 Başla'}</figcaption></figure>${one?'':`<figure><img src="img/${id}-t.png" alt="${ad} bitiş" loading="lazy"><figcaption>2 Bitir</figcaption></figure>`}</div><div class="t"><h3><span class="num">${i+1}</span>${ad}</h3><div class="en">Salondaki adı: ${en}</div><div class="tool">${tool}</div><div class="sr">${sr}</div><ul>${ip.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`;
+[W,D1,D2,D3].forEach((l,i)=>document.getElementById('g'+i).innerHTML=l.map(card).join(''));
+const C=(dk,ek)=>`<h3>Son: kardiyo</h3><div class="sr" style="margin:6px 0">${dk}</div>Eğimli yürüyüş bandı: hız 5–5,5 km/s, eğim %6–10. Tutamaklara asılma. Yerine bisiklet ya da eliptik (orbitrek) de olur. ${ek}`;
+document.getElementById('c1').innerHTML=C('20 dk','');
+document.getElementById('c2').innerHTML=C('15–20 dk','Bacak günü yorgunsan bisiklet daha rahattır.');
+document.getElementById('c3').innerHTML=C('35–40 dk','Bugünün asıl işi bu: konuşabileceğin ama şarkı söyleyemeyeceğin tempo.');
+
+/* 4 günlük döngü: 1. Gün, 2. Gün, 3. Gün, Dinlen */
+const N=['1. Gün','2. Gün','3. Gün','Dinlen'],T=['Üst vücut','Bacak','Core + kardiyo','Off'],H=['#gun1','#gun2','#gun3',''];
+const day0=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+let start=new Date(2026,11,13);
+try{const s=localStorage.getItem('sporStart');if(s){const[a,b,c]=s.split('-').map(Number);start=new Date(a,b-1,c)}}catch(e){}
+const draw=()=>{
+ const t=day0(new Date()),k=d=>((Math.round((d-start)/864e5)%4)+4)%4,i=k(t);
+ const gn=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+ let row='';for(let j=0;j<8;j++){const d=new Date(t);d.setDate(t.getDate()+j);const q=k(d);row+=`<div class="${j==0?'on':''} ${q==3?'off':''}"><b>${j==0?'Bugün':gn[d.getDay()]}</b>${q==3?'Off':(q+1)+'. gün'}</div>`}
+ document.getElementById('today').innerHTML=`<div>Bugün</div><div class="big">${N[i]}${i<3?': '+T[i]:''}</div>`+(i<3?`<div>Isınma + 6 hareket + kardiyo, yaklaşık 60–70 dk.</div><a href="${H[i]}">Bugünün hareketlerine git</a>`:`<div>Dinlenme günü. İstersen 30 dk hafif yürüyüş.</div>`)+`<div class="cyc">${row}</div><div class="fix">Bir gün kaçırdıysan ya da sıra kaydıysa, bugünü seç: <br>${N.map((n,j)=>`<button data-j="${j}">${n}</button>`).join('')}</div>`;
+ document.querySelectorAll('.fix button').forEach(b=>b.onclick=()=>{const s=new Date(t);s.setDate(t.getDate()-Number(b.dataset.j));start=s;try{localStorage.setItem('sporStart',`${s.getFullYear()}-${s.getMonth()+1}-${s.getDate()}`)}catch(e){}draw()});
+};
+draw();
+
+const z=[[50,56,"#bcd3ff","zayıf"],[56,75.5,"#9be0b0","normal"],[75.5,90.8,"#ffd27a","fazla kilolu"],[90.8,100,"#ff9a8a","obez"]];
+const pc=v=>((v-50)/50*100).toFixed(1)+'%';
+document.getElementById('scale').innerHTML=`<div class="bar">${z.map(([a,b,c,t])=>`<div style="width:${(b-a)/50*100}%;background:${c}">${t}</div>`).join('')}</div>`+
+[[85,"Şu an 85"],[80,"İlk durak 80"]].map(([v,t])=>`<div class="mk" style="left:${pc(v)}">${t}</div>`).join('')+
+[[56,"56"],[72.5,"Hedef 70–75"],[91,"91"]].map(([v,t])=>`<div class="mk lo" style="left:${pc(v)}">${t}</div>`).join('');
+}
+</script>
+</body>
+</html>
